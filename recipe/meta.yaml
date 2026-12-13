@@ -1,5 +1,5 @@
 {% set name = "xsdata" %}
-{% set version = "26.11.1" %}
+{% set version = "26.12" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: e32e3fc32ff70243c99efe04dd61965d7f55e54e475ed9b55ba80c033438ac92
+  sha256: f805b0dcd4e6cb499276ef321062bcb94f0933f4f00ba85215d878aa9a11466c
 
 build:
   noarch: python
