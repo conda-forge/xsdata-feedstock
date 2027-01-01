@@ -38,7 +38,8 @@ test:
   source_files:
     - tests/*
   commands:
-    - pytest --benchmark-skip
+    # libxml2 2.15 reports mistakes in a DTD differently
+    - pytest --benchmark-skip --deselect tests/codegen/test_dtd_resolver.py::DtdResolverTests::test_load_raises_for_syntax_errors --deselect tests/codegen/test_dtd_resolver.py::DtdResolverTests::test_load_with_invalid_declarations
     - xsdata --help
 
 
