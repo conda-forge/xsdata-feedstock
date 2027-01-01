@@ -1,5 +1,5 @@
 {% set name = "xsdata" %}
-{% set version = "26.12" %}
+{% set version = "27.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,14 +7,14 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: f805b0dcd4e6cb499276ef321062bcb94f0933f4f00ba85215d878aa9a11466c
+  sha256: b2a6703cec521bb961f34c55f008e86b57a9ffc0ab68c4da11f76f18c96d50d0
 
 build:
   noarch: python
   number: 0
   script: {{ PYTHON }} -m pip install . -vv
   entry_points:
-    - xsdata = xsdata.cli:cli
+    - xsdata = xsdata.__main__:main
 
 requirements:
   host:
@@ -25,9 +25,9 @@ requirements:
     - python >={{ python_min }}
     - click >=8.0.0
     - jinja2 >=3.0.0
-    - lxml >=5.0.0
+    - lxml >=6.2.1
     - requests >=2.28.0
-    - ruff >=0.9.8
+    - ruff >=0.13.0
     - toposort >=1.9
 
 test:
@@ -38,7 +38,8 @@ test:
   source_files:
     - tests/*
   commands:
-    - pytest --benchmark-skip
+    # libxml2 2.15 reports mistakes in a DTD differently
+    - pytest --benchmark-skip --deselect tests/codegen/test_dtd_resolver.py::DtdResolverTests::test_load_raises_for_syntax_errors --deselect tests/codegen/test_dtd_resolver.py::DtdResolverTests::test_load_with_invalid_declarations
     - xsdata --help
 
 
@@ -50,7 +51,7 @@ about:
     - LICENSE
     - THIRD_PARTY_LICENSES.md
     - xsdata/schemas/LICENSE.W3C
-  summary: Naive XML Bindings for python
+  summary: Generate Python dataclasses from XML schemas, and read and write XML and JSON with them
   description: |
     xsData is a complete data binding library for python allowing developers
     to access and use XML and JSON documents as simple objects rather than
