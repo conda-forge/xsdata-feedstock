@@ -14,7 +14,7 @@ build:
   number: 0
   script: {{ PYTHON }} -m pip install . -vv
   entry_points:
-    - xsdata = xsdata.cli:cli
+    - xsdata = xsdata.__main__:main
 
 requirements:
   host:
@@ -25,9 +25,9 @@ requirements:
     - python >={{ python_min }}
     - click >=8.0.0
     - jinja2 >=3.0.0
-    - lxml >=5.0.0
+    - lxml >=6.2.1
     - requests >=2.28.0
-    - ruff >=0.9.8
+    - ruff >=0.13.0
     - toposort >=1.9
 
 test:
@@ -50,7 +50,7 @@ about:
     - LICENSE
     - THIRD_PARTY_LICENSES.md
     - xsdata/schemas/LICENSE.W3C
-  summary: Naive XML Bindings for python
+  summary: Generate Python dataclasses from XML schemas, and read and write XML and JSON with them
   description: |
     xsData is a complete data binding library for python allowing developers
     to access and use XML and JSON documents as simple objects rather than
